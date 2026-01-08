@@ -1,0 +1,184 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* BODY */
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+.background {
+    position: fixed;
+    inset: 0;
+    background: url("workbg.jpg") center / cover no-repeat;
+    z-index: -2;
+}
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: -1;
+}
+
+/* MAIN CONTAINER */
+.section-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 20px 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 55px;
+}
+
+/* CARD BASE */
+.card {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 18px;
+    padding: 35px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+    animation: fadeUp 0.9s ease forwards;
+}
+
+/* HORIZONTAL CONTACT CARD */
+.horizontal-card {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+/* PROFILE FRAME */
+.pfp-frame {
+    width: 140px;
+    height: 140px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+}
+
+.pfp-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* TITLES */
+.section-title {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+}
+
+.workplace-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: white;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* GRID */
+.workplace-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+}
+
+/* WORKPLACE CARD */
+.workplace-card {
+    text-align: center;
+}
+
+/* SECTION HEADERS */
+.visionary {
+    font-size: 2.2rem;
+}
+
+.concept {
+    font-size: 2.2rem;
+}
+
+.nova {
+    font-size: 2.2rem;
+}
+
+/* TEXT */
+.description {
+    margin: 18px 0 22px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #222;
+}
+
+/* COPY BUTTONS */
+.copy-btn {
+    background: rgba(255,255,255,0.85);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.copy-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* BUTTON COLORS */
+.discord-btn {
+    color: #5865F2;
+}
+
+.visionary-btn {
+    color: #38b6ff;
+}
+
+.concept-btn {
+    color: #ff5757;
+}
+
+.nova-btn {
+    color: #054e98;
+}
+
+/* COPIED STATE */
+.copy-btn.copied {
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .horizontal-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .workplace-grid {
+        grid-template-columns: 1fr;
+    }
+}

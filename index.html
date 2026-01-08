@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts & Workplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background -->
+    <div class="background"></div>
+    <div class="background-overlay"></div>
+
+    <main class="section-container">
+
+        <!-- DISCORD CONTACT -->
+        <section class="card horizontal-card">
+            <div class="pfp-frame">
+                <img src="workpfp.jpg" alt="Discord profile picture">
+            </div>
+
+            <div class="contact-info">
+                <h2 class="section-title">Discord</h2>
+                <p class="description">
+                    Copy my Discord profile link for commissions, collaboration, or inquiries.
+                </p>
+
+                <button 
+                    class="copy-btn discord-btn"
+                    data-link="https://discord.com/users/936127857636306964">
+                    Copy Discord Profile Link
+                </button>
+            </div>
+        </section>
+
+        <!-- WORKPLACE TITLE -->
+        <h2 class="workplace-title">Workplaces</h2>
+
+        <!-- WORKPLACE SECTIONS -->
+        <section class="workplace-grid">
+
+            <!-- Visionary -->
+            <div class="card workplace-card">
+                <h3 class="visionary">Visionary</h3>
+                <p class="description">
+                    A creative collective focused on innovative designs, immersive visuals,
+                    and premium digital experiences.
+                </p>
+
+                <button 
+                    class="copy-btn visionary-btn"
+                    data-link="https://discord.gg/mVDXSMd4">
+                    Copy Visionary Invite
+                </button>
+            </div>
+
+            <!-- Concept Customs -->
+            <div class="card workplace-card">
+                <h3 class="concept">Concept Customs</h3>
+                <p class="description">
+                    A customization-driven community delivering high-quality vehicle liveries
+                    and strong visual branding.
+                </p>
+
+                <button 
+                    class="copy-btn concept-btn"
+                    data-link="https://discord.gg/XeGTXSG8">
+                    Copy Concept Customs Invite
+                </button>
+            </div>
+
+	    <!-- NOVA DESIGNS -->
+            <div class="card workplace-card">
+                <h3 class="nova">Nova Desgins</h3>
+                <p class="description">
+                    A creative studio dedicated to innovative design, immersive visuals, and high-quality digital experiences
+                </p>
+
+                <button 
+                    class="copy-btn nova-btn"
+                    data-link="https://discord.gg/Q8Gn9rmF">
+                    Copy Nova Designs Invite
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- COPY SCRIPT -->
+    <script>
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const link = btn.dataset.link;
+            const originalText = btn.innerHTML;
+
+            navigator.clipboard.writeText(link).then(() => {
+                btn.innerHTML = "Copied ✓";
+                btn.classList.add("copied");
+
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove("copied");
+                }, 1500);
+            });
+        });
+    });
+    </script>
+
+</body>
+</html>
